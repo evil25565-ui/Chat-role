@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Chat Story">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Chat%20Story%20Studio%22%2C%20%22short_name%22%3A%20%22Chat%20Story%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23ffffff%22%2C%20%22theme_color%22%3A%20%22%23ffffff%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAV9UlEQVR42u2de3xV1ZXH99r7PO47j5t3Io%2BQQIIPQF7qiA9KUWrrZ9p%2BOrWt7Uc77XSYtjPjZ7A606qtrY9iO9WWWjullrEqFmqtjCilgAj4hoT3IwFCQnjlSV73dc7ea/44SbQq4Sbc3JubrN%2BHDx8Il3PvPft71l5r7bXXhmkLljASaajidAtIBBCJACIRQCQCiEQigEgEEIkAIhFAJBIBRCKASAQQiQAikQggEgFEIoBIBBCJRACRCCASAUQigEgEEIlEAJEIIBIBRCKASCQCiEQAkQggEgFEIhFAJAKIRACRCCASiQAiEUAkAohEAJEIIBKJACIRQCQCiDTGpKXRZwVgwAA4jOLxQEREhogEUAK5Ac6BMWbbMhazYpatEAFglHGkEIExw9B0TdN1AQCIqBQSQBcwv3IOwCIRKxyNAWPZmb4JF%2BVNnVxi6lpFeXEwy4%2BI6Q6S8xWiMXvXvmO2LffVHD9xuq2ptdO2pWnobpfBOUipCKDBSXCOiF3dYYU48aK8eXMrZk8vu6xyXElhcLROXp9ccLnzh%2Ba2zv01jdV76ra%2BfWB/bWM0avt9bk3jIxMjGGnHPTmzVVd3mHN%2BzRWVNy%2BcPf/qS7xus/8FUimGo5UiJgR/n3Fib1XVvPTXHa%2B8Wn22o8fv92hixGE0sgASgveEogzx6rmVX73l%2BqtmTemFRiqHrVHn%2BXz0pKYQGb4H09H6MytWvfZ/f93e1RMO%2BNwjysseKQBxDkphV0/ksopx3/mXm6%2BcNaX3Vip0PKGxKaUUMiY4dzB6dPnada/uNA3dMLQRYopGBEBC8EgkJhV%2B6/Ybv3HrAl3XFCJD5JzSVL0BGip0DNKGrXvuWfpcS1tXwO8eCQyJgtKrUuzGa6I7FMnPyfjZD2773Cev5JwrVIJzGLNm5xyJDKUQkU2akL9o/oyDh08cPnba4zFTHuenGCBN8Nb27imTip7%2Bxb9OnVwipeIcOKFzDowAQEqVEfB85hNzG060vFVd6/O6UusOpRIgTYiOrvBNC2Y%2Bdv9tucGAlOr9MQhpAGeRMbbw2mlul7HtnUOGoafQp04ZQJomWtu7rp5T8T9Lv%2BFxm6pvjifFY4oYA0Q2Z0YZIlv/2s6A35OquSw1AHEOoXB0cmnRsge/5nWbClGQvzw4hhhjTCo1d0bZ6eaOnXuPud1GSuwQT8mXt23ldbt%2BvfSf8nMyEBnRMzQ75IQaS7/35dnTJ3V1R1JiwlPxlpz3hCIP3H1LSWHQlpJzcpmHzhAiArCf3POVzIAnZtnJD12TDZATdn31C/NvuG66LZUmBHFwgU%2BjlFhcmP3gf34xFIrx0Q0QAESi1oSS3MVfWYiIgmxPQtxYAVKqBfMuveG6aZ3doSRnX5P7Zhx6QtFv3n5DdqZPKaRUYULjMnbn4ptdLkMpNToBAg6hcKyirPjmhbOQlikS/WQqpSaOy/vkgpmdXeFketNJfCeAaNS6/ZbrTUNXCsn6JPwJRcSvfWG%2B3%2BeSUjEYXQABsHDEKpuQT%2BZnGI0Q4qQJBR%2B/ZlpndzhpmZFkvQ3n4UjsxvkzXKaukMzPcAkZ%2B/Si2bomkpZUTBJAUimfx7z547MYYwTPcIVjHBiyuTPKy0sLwxErOSF9MgDinIfDsYrykonj8mj%2BGlZPQSmlaWLenIpINJacDG1SAAIWs%2BxpU8cLwUf%2BPpVRoJmXlnLOkzOJJQMgRMY5nzN9Eg1tEow9Y%2BzSyvHBTJ9ly1ECkFTK53FNGl/A%2BlJepGFVTtBfVJCVnKWxYQcIAGKWnZcTKCnKJoCG/24zKRUHXjahwLLsJLhBSfJnNU0QOsnESNeStEo97ABxDtGoVVlWbOialIooSo6mX1KqkuJFJ88C0aAmU6PHAvUFYhS9J1VJu%2BFaWt8mhYjIGDIGDIAlMPfqbB/uHQVgHBLp/iOi6v/Yvft10nUI0hIgZEwpFM4OMvhAyuBC69Sc0RUf2ofv7Fe/wLjGKUMAAPGhj51YRgmggawOB3AoOXqy40Bda8xWpiEunhgcXxBwfu68ZggXd/gTwLpDsdrGs/WnOxFZToarYnx2bpaHAVMKh8YQIkPW%2B39Pt4UOHmtt74oCsNKijLKSLI9LSwj9BND5n2DOwbLVU6/s37i9oe5UR0/YUsg4ML/HKC3KWDh3/K03VHKAIYy0Y9XqT3c%2B%2BdK%2BHQfPnG7ricYkY0wTPCtgXjwxeMuCKX93WbFDw6D4xN6WarBxe8Pzr9buP9Z6tjtqSwTGXIYozPHNmVrwtU9dUhD0ph1DWtrRs7%2Bu9Ucr3t51uNltaqYuMn0mA8aQSYX7j7VW1zRt2n78e7fPnVScOSiGFCLn8PyrtT9fXd3WGfG6NJehOYYBkYWj9tadJ97YffJzH5uy5IszNcHjZwiRAUA4aj/8%2B3fXbD2CDD2m5vcYAIwhU8jOtPU899eDm6uO33HLzJuumjhkI5cSpc3CuDPAuw%2B3/PPSDQeOteZmut1Gr9mXEqVCxpjH1IOZ7qqapm/8eEPt8XbOIc5gRCrkAE%2B%2BtPee37wRs2V2wKVpHBGlRClRKRQAAa/hcesrXt5357ItUUsqjOvajjPeE7b%2B/dHNqzYe8nv1gMcAANX3sRFR13gww90djt31yy2rNh7q37xMACUwKGXAoLMndvfjW0MRO%2BA1LVt9OFGmEG1bZfnN1s7w3b/aFo7ayNh5h9mZubbsbPzvlTtyMtyCc1t%2B8NrImFSoFBYEva%2B8Wff487tEfHQiIufw05U7tuxsLAh6%2Bln/wLezpdKFyPSbD/zvO1WHmpzyQgIogWEXArBHV1U1NnV53bo9YF8cy1YZHrOmvu2JF3ZzABywIZ4zv7R1RpY%2Bvd3r1p3gfaCLWzI3y/P0Xw7sOHjmvKbCmYy2VDf%2BaXNtbqY7ZqmBTSwAGBp/6Kl3usMWMEgLhNIAICekOtMWWv92vd9r2HF0VbKl8nmMl14/2tEdHZghpRQA21x1vO5Uh8vU4pk7AJhly9Wbavps04AvZewPG2vid/I8Lv3AsdY3954EYGkxkaUBQKgYY%2Bzt/ac6u6NxblhBxnSNt3aEq2qaGGMD7JRyUi/bdp00tHiL3ZREj0vfdbi5OxTjnJ/LYiEiB9bSEd5/rNXj0mWcF0dnPj3Rhx8BdMFy7uOOg00Ag8vQS8QdB8%2Bc10Hp7IkebGgz9HgL0ZExXUBTe%2BhgfTs7t4/lALPnSEt7V1SIeFlARFPX9te1hqM2QBrMYmkThbV3RgabqAXG2jsj531ZJGr3hGOcQ/zdgwHAttXZ7uj55jB2tisqpRrU5%2BYcukIxy1ZkgRJrh2BI/ys%2B0obt4kODII1Wx9LBB0LGGCsryZBKDeq%2BIrKyi7IGHidEzPSbhdley4734sCYVOhx6xMKAwMg4vy8tCjDZWjxx%2BQAYNmyOMfnNjVMhw10aeMDzZ5a4OR/46fHZWizKvIHNgOIaOhiWnluzJLA4x3jmCXH5wfG5Qfw3ItuDo6Tx2UV5XgtK246AWK2unxKnia4UmSBEgIQB8bY9PK84jx/NBZXoTgHCEft0qLA1AlB568DGhQ2f9ZF8W945AJCUWvetGJ9wMDNMVQuQ7viksKeiBXnCpeTmL5%2B5kUUhSUOoN6REIs/fVk4asczEk6qZvFnpp831%2Be8YHZFwQ1zx5/tjGoaP6%2BHG47YEwszv7CwwtmuNCDHDBFv%2B8TFBdneqGWft0BAF7y9K/L315RNnRBMlxWx9HCiBQeFeNNVpZ%2B6urS5PaRrfADPQ9d489nw5xdUXHd5SVzDAIxzuPNLswpyvN0hSzt3qklwUAqjMfuuL8/ODrjO66M4cXhhjnfJl2Z1h6z%2Bco5z0dPRE5tUlPlvn58xVLeeABowUlIKv/%2BPV9545cSm9pBCpgnu9LN3fnEOmuBSYVNb6LPXl9/15dlx9rDiAAoxL8vz%2BJKP5WS427sinINTrdZ3cRAcNMFDETsSkw8uvnretGIZn4XgHKTCG6%2BYcM9Xr%2BgOWZGY1AR3qtWgr4pSCOAcWjvD4/L9y/5jfobXTKNz0Ia9zS/nEIlaleUlC6%2Bd5iTuLsCVBk3wj88ZH/Ca1Yea2pwUCwAikwpDUbsnbAW85p1fmv3tz82A3s7u8frFCjGY4V50xYSWjrCTx3MWpxQyy5ahqB2K2BdPDC795jXzppeowVTtOMVJl07KmTElf19d6/Gmzpjd6x4rZJGYHYrYUuJnri1/%2BJvz8rM9Q66G6/eiOIcDtSfWb9nldg177980OzMVGeMAX1k0df7McZurjr%2Bz//SRE2ctqQxNlF%2BUOffiwutmlBQEvTh4D9QZ5pxM90OL5332%2BsmvVTfuOdxyqrUbkWX4zanjs6%2BeXnzN9BJTF0PwThxPa%2B7UgqfuueG16sZtu08erG/rCsWAseI8//Sy3GsvL5lWlssuoJYyVUqzikTn1kqFJXm%2BW2%2BsvPXGyp6wJRVqAjwunfX969CK%2Bvrrh2ZV5Dvxf2dPjDHmcWn9jpEaqhF1GPK49EVXTlx05UTLluGoBGB%2Bj9F/ZWDpd05IWhbVO7U4ChkA87p7uXHqgziwCykJdeY851KCQ8Br9EPpWKkLGWDOAbH3cF1dE87WLWeDADCWpv2y03VbT//Ghv4pPoED0H%2Bp/m09iapTBmACwOHGWUWDxF18NAM0fJ7csJr84bs4sOFt1TbaWtydN0FHSqx0XRslACEyIXhTS8dgl0JJF6ITp1thtACEmiYaTrSiQseLJCVBR%2BvPwOhpsglg2XZ3KErjmpzwAhF7wtHkPK7JsEC6rp1p7qg/3syoTcfwOwycQ8yya46cMgwtCXc7GRZIcIjG7L2HGpjTooA0zMFXXUNzc0uHro0WgBAZB7Z991HGGJ3IPKxyns9d%2B%2Bq6eiJaUo5c4cn5Vi6XsftAfU8oEv92Y9LQ3E3G2JtVtVyMqj7RaBpafWPzjl1HnVw%2BjfQw3WfOoa296%2B3qWo/bGFU9EoExRLZ67VsADOi0jOGRs2D38qadp8%2BcNXUNRxNACtHncb3%2B7sGGEy3psmk3/eYvDraUL65/1zB0NcqWMhCZpvH2jp4nn9sETmMcUmLNj1QcYMPWPTt2H/V5zaQ9ojyZ3zDg97y47t2Gky2c06kriTc/SuHyZzYayZq8kg0QY0wTvKM7vPyZjYwyiol%2BOAFg3ead1XvrvB4zmQ8nT/L3zPR7/rDmjeq9dUJwKYmhxLgHABAKx5b%2B8kWXy0iyaU96lQUwALj/Z38MhaIMyA4lJPhSnMPSx188fqrVZepJvqXJBkgp9HnM6r3HHlr2guAg02L77giWLZUm%2BJr1259a/VqG3y1lsu/nsG/r%2BciQ3usx36k%2BXFIYvGTKOCkV55QZGtrTqITgNUdOfut7v03VeUgpAMiZuF2m8fKmqsmlRZNLCy1bCjpIdfAOpRD8%2BMnWW7/9855wLP4GWWnuA73n9zGXadz7yB8OHTmpa8K2aS4bND2hcOw7P3q6ubXTbeqpSoukygI5qUURicbWrN9ekJdZWV4slQI60jAev8eWmiYOHTn59SVP7D10POBLgeuTeoBYX7VrNGa/sqk6Lxi4tHI8AJBLNHAI4tSYV%2B2pW3z3b%2BobWzJSSk%2BKAeqzQ1zXtbUbq06dOTtnRrnbZTh3hEzRBx42qVAIDgArVm1ecv9T0ajl9ZippSf1APX6Q4x5PeY7uw6/uaOmKD974rg8AFBKOSkyQkcp5JxzDkeOnfnBT1f/%2BukNPq%2BpCTESloNSD1B/bO/zuk6eObtm/fbGU60lRcG8YIbTNKP/jK0xxg1DVIi96LS0dS1/dtO9jzy3a399MNOnRkxRFUxbsGTk3DXH%2B%2BnoDHk9rkXzZ9z2D9dVlhf3T/8sbTeQx2lpnN8du9v/TZtbO1e%2B%2BPqqF984cbrN73frmkj5tDVyAeq1ioJLqTq7w36va/b0SZ9eNPeqmZOzMn3DZ/wQMcVlbh86rzMcie3cd2zNX7ZvfnPfmeazXo/LNDSpRlw550gE6P0YhUJRqVRxYbB0XN7tt1x/7RVTE9s8cOS0IuzqiUipautO1Rw5uX3Xkf21jceON9tSetymoWsqzuOlkq6R253DMdQ%2BnxuAdXaF1m6sumnB5X2mPjFDLpUSnNc3Nj%2B2/OXuUERwnoohQsbAtmRt3SmpVEtbVyxmAweXoXk9Zt/JYiM3yzrS27sopRzXpzAvc3JpEUtQxwzH1RCcv7H90B33rWhq6dS01CwFOMctAoBpasDA4zK8HtMxjar3aOcRrTToDwTAbFuZhl6Un5WQ/JBSinMOwFas2vzAY39yu/Rgtt/p8pQyD7rPiVaILK3KpNICILBtu6Qw2%2BNOQPtSZxWpvaPn/p%2Bt/vO6dzMDXmDMtiUjjVaAGGOWrfJzM7we80JmGcTe%2BofaulN33LdiX01jMNNnS6rNHu0AcQBb2hVlJYwxp5/m0GJ1YCAE37B1z50//H0kEgtm%2Bm1JhmdsWCDGWGbAc4HTlm3LR5evfeL3G7xuw%2BM2iZ6xApBCFJxPLS8ZWgjmFH02t3Z%2B98cr1726MzcYUAqplHYMASSV8vvcRQVZbJD5H6cVsCb4noMNd9y3oq6hKS8ng/zlsQWQc7ikP2AW5GUOKoZ3UswC2LMvbHto2QtSqqwMH9EzFgGyLLsoP1vXtfhjeMfpCUdij/xqzW9XbsrK8OqaIKdnTALEmG3LwvwsZz0oHn4cp%2BfE6ba7Hnhmy1v783IypJS0k3rMWiAmFU6dXOx403xALwgREVETfOO2Pfc%2BsqqppSM/J8OiaWssA4SMcQ6ZAW8cTo%2BzQAHLn934yK/WaJoI%2BN1Ez5gHSKGhaRWTitmA/RWdaaurO/zAY3969s/bcrL9rG89nzR2AQIAS8rsTF9%2BXsYAIZgtpSbEngMN//Xwyr0HG2jaIoD%2BJp7y%2Blw52YFzOT2MMU2ItRt2fP%2Bnqzu6QjnZfqKHAHrPAtmWHFcUdLrifaB00InVGWO/ePKVx5a/7HYbfh85PQTQ34ZgtlIlhdmCcynV%2BxPRzu7MppaOux98dtO2PcEsv0Ikp4cA%2BohJqrL8or/9CVNKaZp4d9eR7z688nDd6dxggAwPAfTR9GiCZ2V43xerIwAIwf/40ls/evT5SMzKzvIRPQTQR0spdJlGeWmB4w/1V2Xc%2B5NVz/35db/P5XWbtLxFAJ3Tg45ZdmFuZm52gDEmldI10XCi5e4Hn3lje01Olk9SVQYBNLAHLaUK%2BNx%2Bn9uhZ%2BvbB%2B5Z%2Btzxk625FKsTQPFYIMuW40pyGGOC82W/W7fsd%2BsEh6wMcnoIoPhk27Jycokt1R33rVi7oSoQcHMAqsoggOL1oJ1eQV%2B/84kNW/bk5wSkUlSVMeImihG7N77Xj47ZtpR%2Br8umJCFZoMEKEQ1DM0EjegigoTNEzexHsqg7M4kAIhFAJAKIRACRSAQQiQAiEUAkAohEIoBIBBCJACIRQCQSAUQigEgEEIkAIpEIIBIBRCKASAQQiQAikQggEgFEIoBIBBCJRACRCCASAUQigEgkAohEAJEIIBIBRCK9p/8HED%2B1V4fJIrkAAAAASUVORK5CYII%3D%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/png%22%7D%5D%7D">
+<title>Chat Story Studio</title>
+<meta name="claude:search" content="A fictional chat simulator for roleplay and chat-story videos. Write messages from two sides, edit and reorder them, then play them back with a typing indicator. Looks like a clean, light phone messaging app.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body,#root{height:100%;overflow:hidden;overscroll-behavior:none}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+body{font-family:Figtree,system-ui,sans-serif;margin:0}
+.dot{animation:b 1s infinite}@keyframes b{50%{transform:translateY(-5px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body class="bg-white text-black dark:bg-white">
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+const KEY="chat-story-v1";
+const uid=()=>Math.random().toString(36).slice(2,9);
+const start={name:"Ms. Juniper",me:"Me",status:"online",typing:false,photo:"",banner:"",msgs:[
+ {id:"a",who:"time",text:"Fri 5/8 at 4:57 PM"},
+ {id:"b",who:"them",title:"Moon Base Field Trip",text:"Helmets on, everyone. The shuttle leaves in 15 minutes!"},
+ {id:"c",who:"me",text:"Can I bring snacks into zero gravity?"},
+ {id:"d",who:"them",text:"Only if you can catch them.",react:"😄"}]};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||start}catch{return start}};
+const EMOJI=["👍","😄","💙","😕","👏","❄️"];
+const round="w-11 h-11 shrink-0 rounded-full bg-neutral-50 shadow-lg flex items-center justify-center text-xl";
+const field="w-full rounded-lg border border-slate-300 bg-white text-black text-base px-3 py-2";
+
+function Avatar({d}){return <div className="w-9 h-9 text-sm shrink-0 rounded-full border border-neutral-100 bg-white flex items-center justify-center overflow-hidden text-neutral-500 italic">{d.photo?<img src={d.photo} alt="" className="w-full h-full object-cover"/>:(d.name.trim().split(" ").pop()[0]||"?")}</div>}
+
+function Bubble({m,d,onPick}){
+ if(m.who==="time")return <div className="text-center text-[11px] font-bold tracking-[.16em] uppercase text-neutral-500 py-5">{m.text}</div>;
+ const me=m.who==="me";
+ return <div className={"flex gap-2 mb-2 "+(me?"justify-end":"")}>
+  {!me&&<div className="self-end mb-7"><Avatar d={d}/></div>}
+  <div className={"max-w-[75%] flex flex-col "+(me?"items-end":"items-start")}>
+   <div className="text-xs text-neutral-500 px-3 mb-0.5">{me?d.me:d.name}</div>
+   <button onClick={onPick} className={"text-left rounded-[20px] px-3 py-3 text-[15px] leading-5 whitespace-pre-wrap break-words "+(me?"bg-[#3a66a7] text-white":"bg-[#f6f6f6]")}>
+    {m.title&&<div className="flex items-center justify-between gap-6 mb-4 text-base"><span>{m.title}</span><span className="w-9 h-9 shrink-0 rounded-full bg-[#2f4474] flex items-center justify-center">📌</span></div>}
+    {m.text}
+   </button>
+   <div className="h-8 mt-1 w-11 text-sm rounded-full border border-neutral-100 flex items-center justify-center text-neutral-400">{m.react||"☺⁺"}</div>
+  </div>
+ </div>}
+
+function App(){
+ const [d,setD]=useState(load);
+ const [who,setWho]=useState("them");
+ const [text,setText]=useState("");
+ const [title,setTitle]=useState("");
+ const [edit,setEdit]=useState(null);
+ const [play,setPlay]=useState(null);
+ const [speed,setSpeed]=useState(1);
+ const [err,setErr]=useState("");
+ const end=useRef();
+ const [menu,setMenu]=useState(false);
+ const [card,setCard]=useState(false);
+ useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(d));setErr("")}catch{setErr("Couldn’t save. Try a smaller photo.")}},[d]);
+ const set=p=>setD(x=>({...x,...p}));
+ const next=play&&d.msgs[play.n];
+ useEffect(()=>{
+  if(!next)return;
+  let wait=900;
+  if(next.who!=="time"){
+   const len=Math.min(2500,600+next.text.length*30);
+   if(!play.typing){wait=700}else wait=len;
+  }
+  const t=setTimeout(()=>setPlay(p=>p&&(next.who!=="time"&&!p.typing?{...p,typing:true}:{n:p.n+1,typing:false})),wait/speed);
+  return()=>clearTimeout(t);
+ },[play,speed]);
+ useEffect(()=>{end.current?.scrollIntoView({block:"nearest"})},[play,d.msgs.length,d.typing]);
+
+ const send=()=>{
+  if(!text.trim())return;
+  const item={id:edit||uid(),who,text:text.trim(),title:who==="time"?"":title.trim()};
+  set({msgs:edit?d.msgs.map(m=>m.id===edit?{...m,...item}:m):[...d.msgs,item]});
+  setText("");setTitle("");setEdit(null);
+ };
+ const pick=m=>{setEdit(m.id);setWho(m.who);setText(m.text);setTitle(m.title||"")};
+ const cancel=()=>{setEdit(null);setText("");setTitle("")};
+ const move=k=>{const a=[...d.msgs],i=a.findIndex(m=>m.id===edit),j=i+k;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];set({msgs:a})};
+ const react=e=>set({msgs:d.msgs.map(m=>m.id===edit?{...m,react:m.react===e?"":e}:m)});
+ const photo=f=>{if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=128;const s=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,128,128);set({photo:c.toDataURL("image/jpeg",.85)});URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)};
+
+ const shown=play?d.msgs.slice(0,play.n):d.msgs;
+ const typer=play?(play.typing&&next?next.who:null):(d.typing?"them":null);
+ const sel=d.msgs.find(m=>m.id===edit);
+
+ const label={them:"Them",me:"Me",time:"Time"};
+ const nextWho={them:"me",me:"time",time:"them"};
+ const icon="w-6 h-6 shrink-0 rounded-full border-2 border-current flex items-center justify-center text-sm leading-none";
+
+ return <div className="fixed inset-0 bg-white text-black flex flex-col" style={{paddingTop:"env(safe-area-inset-top,0px)",paddingBottom:"env(safe-area-inset-bottom,0px)"}}>
+  <header className="h-16 shrink-0 flex items-center gap-3 px-4 border-b border-neutral-100">
+   <button aria-label={play?"Exit playback":"Back"} onClick={()=>{setPlay(null);setMenu(false)}} className={round}>←</button>
+   <div className="flex-1 min-w-0 text-center leading-tight"><div className="text-base font-medium truncate">{d.name}</div><div className="text-[11px] text-neutral-500">{typer==="them"?"typing…":d.status}</div></div>
+   <button aria-label="Settings" onClick={()=>!play&&setMenu(!menu)} className={round+" italic"}>ⓘ</button>
+  </header>
+  {d.banner&&<div className="bg-[#e9eaf0] px-4 py-2 flex gap-3 text-[13px] leading-5"><span>🔕</span>{d.banner}</div>}
+  <div className="flex-1 min-h-0 overflow-y-auto px-1.5 pt-2">
+   {shown.map(m=><Bubble key={m.id} m={m} d={d} onPick={()=>!play&&pick(m)}/>)}
+   {typer&&<div className={"flex mb-2 "+(typer==="me"?"justify-end":"pl-11")}><div aria-label="typing" className="bg-[#f6f6f6] rounded-[20px] px-3 py-3 flex gap-1">{[0,1,2].map(i=><i key={i} className="dot w-1.5 h-1.5 rounded-full bg-neutral-500" style={{animationDelay:i*.15+"s"}}/>)}</div></div>}
+   <div ref={end}/>
+  </div>
+  <div className="text-center text-[10px] text-neutral-400">Fictional chat</div>
+  <footer className="shrink-0 shadow-[0_-4px_14px_rgba(0,0,0,.08)]">
+   {sel&&!play&&<div className="flex flex-wrap items-center gap-3 px-4 py-2 text-sm">
+    <button onClick={()=>move(-1)}>↑ Up</button><button onClick={()=>move(1)}>↓ Down</button>
+    <button className="text-red-600" onClick={()=>{set({msgs:d.msgs.filter(m=>m.id!==edit)});cancel()}}>Delete</button><button onClick={cancel}>Cancel</button>
+    {sel.who!=="time"&&EMOJI.map(e=><button key={e} onClick={()=>react(e)} className="text-lg">{e}</button>)}
+   </div>}
+   {card&&!play&&who!=="time"&&<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Card title (optional)" className="w-full text-base px-5 py-1 border-b border-neutral-100 bg-white text-black"/>}
+   <textarea rows="1" readOnly={!!play} value={play?"":text} onChange={e=>setText(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send()}}} placeholder={who==="time"&&!play?"Tue 3:15 PM":"Type your message"} className="block w-full h-12 px-5 py-3 text-base bg-white text-black resize-none outline-none"/>
+   <div className="h-11 flex items-center gap-6 px-4 bg-[#d4d4d4] text-neutral-600">
+    <button aria-label="Card title" onClick={()=>!play&&setCard(!card)} className={icon+" text-black"}>+</button>
+    <button aria-label="Change sender" onClick={()=>!play&&setWho(nextWho[who])} className="text-sm font-medium w-12 text-left">{play?"A文":label[who]}</button>
+    <button aria-label="Play preview" onClick={()=>{if(!play){cancel();setMenu(false);setPlay({n:0,typing:false})}}} className={icon}>{play?"◷":"▶"}</button>
+    <span className="ml-auto text-sm text-neutral-400">{300-(play?0:text.length)}</span>
+    <button onClick={()=>!play&&send()} className="text-base font-medium">{edit&&!play?"Save":"Send"}</button>
+   </div>
+  </footer>
+  {menu&&!play&&<aside className="absolute inset-x-0 bottom-0 max-h-[80%] overflow-y-auto rounded-t-2xl bg-[#f6f6f6] shadow-2xl p-4 space-y-3 text-sm">
+   <div className="flex justify-between text-base font-medium">Settings<button onClick={()=>setMenu(false)}>Done</button></div>
+   {[["name","Contact name"],["me","Your name"],["status","Status (online, away…)"],["banner","Banner notice (optional)"]].map(([k,l])=><label key={k} className="block">{l}<input className={field} value={d[k]} onChange={e=>set({[k]:e.target.value})}/></label>)}
+   <label className="block">Contact photo<input type="file" accept="image/*" className="block w-full mt-1" onChange={e=>photo(e.target.files[0])}/></label>
+   {d.photo&&<button className="underline block" onClick={()=>set({photo:""})}>Remove photo</button>}
+   <label className="flex gap-2"><input type="checkbox" checked={d.typing} onChange={e=>set({typing:e.target.checked})}/>Show contact typing</label>
+   <label className="block">Playback speed<select className={field} value={speed} onChange={e=>setSpeed(+e.target.value)}><option value={.6}>Slow</option><option value={1}>Normal</option><option value={1.7}>Fast</option></select></label>
+   <button className="underline" onClick={()=>{cancel();set({msgs:[]})}}>Clear all messages</button>
+   {err&&<p role="alert">{err}</p>}
+  </aside>}
+ </div>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
