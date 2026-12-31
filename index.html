@@ -44,17 +44,22 @@ const field="w-full rounded-lg border border-slate-300 bg-white text-black text-
 
 function Avatar({d}){return <div className="w-9 h-9 text-sm shrink-0 rounded-full border border-neutral-100 bg-white flex items-center justify-center overflow-hidden text-neutral-500 italic">{d.photo?<img src={d.photo} alt="" className="w-full h-full object-cover"/>:(d.name.trim().split(" ").pop()[0]||"?")}</div>}
 
-function Bubble({m,d,onPick}){
- if(m.who==="time")return <div className="text-center text-[11px] font-bold tracking-[.16em] uppercase text-neutral-500 py-5">{m.text}</div>;
+function Editable({value,onSave,off,hint,className}){
+ const [v,setV]=useState(null);
+ if(v!==null)return <input autoFocus aria-label={hint} placeholder={hint} value={v} onClick={e=>e.stopPropagation()} onChange={e=>setV(e.target.value)} onBlur={()=>{onSave(v.trim());setV(null)}} onKeyDown={e=>{e.stopPropagation();if(e.key==="Enter"&&!e.nativeEvent.isComposing)e.target.blur()}} className="w-full min-w-0 text-base font-normal normal-case tracking-normal text-center rounded border border-[#3a66a7] bg-white text-black px-1"/>;
+ return <span role={off?undefined:"button"} tabIndex={off?undefined:0} className={className} onClick={e=>{if(off)return;e.stopPropagation();setV(value)}} onKeyDown={e=>{if(!off&&e.key==="Enter"){e.preventDefault();e.stopPropagation();setV(value)}}}>{value||(off?"":hint)}</span>}
+
+function Bubble({m,d,onPick,off,onText}){
+ if(m.who==="time")return <div className="text-center text-[11px] font-bold tracking-[.16em] uppercase text-neutral-500 py-5"><Editable value={m.text} off={off} hint="Timestamp" onSave={v=>onText("text",v)} className="block"/></div>;
  const me=m.who==="me";
  return <div className={"flex gap-2 mb-2 "+(me?"justify-end":"")}>
   {!me&&<div className="self-end mb-7"><Avatar d={d}/></div>}
   <div className={"max-w-[75%] flex flex-col "+(me?"items-end":"items-start")}>
    <div className="text-xs text-neutral-500 px-3 mb-0.5">{me?d.me:d.name}</div>
-   <button onClick={onPick} className={"text-left rounded-[20px] px-3 py-3 text-[15px] leading-5 whitespace-pre-wrap break-words "+(me?"bg-[#3a66a7] text-white":"bg-[#f6f6f6]")}>
-    {m.title&&<div className="flex items-center justify-between gap-6 mb-4 text-base"><span>{m.title}</span><span className="w-9 h-9 shrink-0 rounded-full bg-[#2f4474] flex items-center justify-center">📌</span></div>}
+   <div role="button" tabIndex={0} onClick={onPick} className={"cursor-pointer text-left rounded-[20px] px-3 py-3 text-[15px] leading-5 whitespace-pre-wrap break-words "+(me?"bg-[#3a66a7] text-white":"bg-[#f6f6f6]")}>
+    {m.title&&<div className="flex items-center justify-between gap-6 mb-4 text-base"><Editable value={m.title} off={off} hint="Title" onSave={v=>onText("title",v)} className="min-w-0 break-words"/><span className="w-9 h-9 shrink-0 rounded-full bg-[#2f4474] flex items-center justify-center">📌</span></div>}
     {m.text}
-   </button>
+   </div>
    <div className="h-8 mt-1 w-11 text-sm rounded-full border border-neutral-100 flex items-center justify-center text-neutral-400">{m.react||"☺⁺"}</div>
   </div>
  </div>}
@@ -71,6 +76,10 @@ function App(){
  const end=useRef();
  const [menu,setMenu]=useState(false);
  const [card,setCard]=useState(false);
+ const [full,setFull]=useState(false);
+ const [fsMsg,setFsMsg]=useState("");
+ useEffect(()=>{const f=()=>setFull(!!(document.fullscreenElement||document.webkitFullscreenElement));document.addEventListener("fullscreenchange",f);document.addEventListener("webkitfullscreenchange",f);return()=>{document.removeEventListener("fullscreenchange",f);document.removeEventListener("webkitfullscreenchange",f)}},[]);
+ const toggleFull=async()=>{const r=document.documentElement,on=document.fullscreenElement||document.webkitFullscreenElement;const fn=on?document.exitFullscreen||document.webkitExitFullscreen:r.requestFullscreen||r.webkitRequestFullscreen;try{if(!fn)throw 0;await fn.call(on?document:r);setFsMsg("")}catch{setFsMsg("Full screen isn’t available in this browser view.")}};
  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(d));setErr("")}catch{setErr("Couldn’t save. Try a smaller photo.")}},[d]);
  const set=p=>setD(x=>({...x,...p}));
  const next=play&&d.msgs[play.n];
@@ -107,14 +116,14 @@ function App(){
  const icon="w-6 h-6 shrink-0 rounded-full border-2 border-current flex items-center justify-center text-sm leading-none";
 
  return <div className="fixed inset-0 bg-white text-black flex flex-col" style={{paddingTop:"env(safe-area-inset-top,0px)",paddingBottom:"env(safe-area-inset-bottom,0px)"}}>
-  <header className="h-16 shrink-0 flex items-center gap-3 px-4 border-b border-neutral-100">
+  <header style={{touchAction:"manipulation"}} onDoubleClick={e=>{if(!e.target.closest("button,input,[role=button]"))toggleFull()}} className="h-16 shrink-0 flex items-center gap-3 px-4 border-b border-neutral-100">
    <button aria-label={play?"Exit playback":"Back"} onClick={()=>{setPlay(null);setMenu(false)}} className={round}>←</button>
-   <div className="flex-1 min-w-0 text-center leading-tight"><div className="text-base font-medium truncate">{d.name}</div><div className="text-[11px] text-neutral-500">{typer==="them"?"typing…":d.status}</div></div>
+   <div className="flex-1 min-w-0 text-center leading-tight"><div className="text-base font-medium truncate"><Editable value={d.name} off={!!play} hint="Add name" onSave={v=>set({name:v})} className="inline-block max-w-full truncate align-bottom"/></div><div className="text-[11px] text-neutral-500">{typer==="them"?"typing…":d.status}</div></div>
    <button aria-label="Settings" onClick={()=>!play&&setMenu(!menu)} className={round+" italic"}>ⓘ</button>
   </header>
-  {d.banner&&<div className="bg-[#e9eaf0] px-4 py-2 flex gap-3 text-[13px] leading-5"><span>🔕</span>{d.banner}</div>}
+  {d.banner&&<div className="bg-[#e9eaf0] px-4 py-2 flex gap-3 text-[13px] leading-5"><span>🔕</span><Editable value={d.banner} off={!!play} hint="Banner" onSave={v=>set({banner:v})} className="flex-1"/></div>}
   <div className="flex-1 min-h-0 overflow-y-auto px-1.5 pt-2">
-   {shown.map(m=><Bubble key={m.id} m={m} d={d} onPick={()=>!play&&pick(m)}/>)}
+   {shown.map(m=><Bubble key={m.id} m={m} d={d} off={!!play} onPick={()=>!play&&pick(m)} onText={(k,v)=>{cancel();setD(x=>({...x,msgs:k==="text"&&!v?x.msgs.filter(a=>a.id!==m.id):x.msgs.map(a=>a.id===m.id?{...a,[k]:v}:a)}))}}/>)}
    {typer&&<div className={"flex mb-2 "+(typer==="me"?"justify-end":"pl-11")}><div aria-label="typing" className="bg-[#f6f6f6] rounded-[20px] px-3 py-3 flex gap-1">{[0,1,2].map(i=><i key={i} className="dot w-1.5 h-1.5 rounded-full bg-neutral-500" style={{animationDelay:i*.15+"s"}}/>)}</div></div>}
    <div ref={end}/>
   </div>
@@ -125,7 +134,7 @@ function App(){
     <button className="text-red-600" onClick={()=>{set({msgs:d.msgs.filter(m=>m.id!==edit)});cancel()}}>Delete</button><button onClick={cancel}>Cancel</button>
     {sel.who!=="time"&&EMOJI.map(e=><button key={e} onClick={()=>react(e)} className="text-lg">{e}</button>)}
    </div>}
-   {card&&!play&&who!=="time"&&<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Card title (optional)" className="w-full text-base px-5 py-1 border-b border-neutral-100 bg-white text-black"/>}
+   {(card||edit)&&!play&&who!=="time"&&<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Card title (optional)" className="w-full text-base px-5 py-1 border-b border-neutral-100 bg-white text-black"/>}
    <textarea rows="1" readOnly={!!play} value={play?"":text} onChange={e=>setText(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send()}}} placeholder={who==="time"&&!play?"Tue 3:15 PM":"Type your message"} className="block w-full h-12 px-5 py-3 text-base bg-white text-black resize-none outline-none"/>
    <div className="h-11 flex items-center gap-6 px-4 bg-[#d4d4d4] text-neutral-600">
     <button aria-label="Card title" onClick={()=>!play&&setCard(!card)} className={icon+" text-black"}>+</button>
@@ -136,7 +145,9 @@ function App(){
    </div>
   </footer>
   {menu&&!play&&<aside className="absolute inset-x-0 bottom-0 max-h-[80%] overflow-y-auto rounded-t-2xl bg-[#f6f6f6] shadow-2xl p-4 space-y-3 text-sm">
-   <div className="flex justify-between text-base font-medium">Settings<button onClick={()=>setMenu(false)}>Done</button></div>
+   <div className="flex justify-between text-base font-medium">Settings (v3)<button onClick={()=>setMenu(false)}>Done</button></div>
+   <button className="w-full rounded-full bg-[#2f4474] text-white py-2" onClick={toggleFull}>{full?"Exit full screen":"Enter full screen"}</button>
+   {fsMsg&&<p role="alert">{fsMsg}</p>}
    {[["name","Contact name"],["me","Your name"],["status","Status (online, away…)"],["banner","Banner notice (optional)"]].map(([k,l])=><label key={k} className="block">{l}<input className={field} value={d[k]} onChange={e=>set({[k]:e.target.value})}/></label>)}
    <label className="block">Contact photo<input type="file" accept="image/*" className="block w-full mt-1" onChange={e=>photo(e.target.files[0])}/></label>
    {d.photo&&<button className="underline block" onClick={()=>set({photo:""})}>Remove photo</button>}
